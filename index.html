@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="./assets/">
+    <title>Diligor - Audit | Comptabilité | Conseil</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/webp" href="./assets/favicon@150x.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Overpass:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Overpass', 'sans-serif'],
+                        heading: ['"Bai Jamjuree"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Ajout du défilement fluide pour toute la page */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .custom-rounded {
+            border-top-right-radius: 4rem;
+            border-bottom-right-radius: 4rem;
+        }
+
+        .menu-link-anim {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease-out;
+        }
+
+        .menu-open .menu-link-anim {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-open .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .menu-open .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .menu-open .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .menu-open .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .menu-open .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .parallax-element {
+            transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        /* Animation créative pour le Header au scroll */
+        header {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out;
+            will-change: transform, opacity;
+        }
+
+        .header-hidden {
+            transform: translateY(-110%) scale(0.98);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Preloader Styles */
+        #preloader-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .preloader-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .icon-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+        }
+
+        .icon-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .icon-draw {
+            /* L'outline est maintenant statique */
+            stroke: white;
+            fill: none;
+        }
+
+        .icon-fill {
+            fill: white;
+            clip-path: inset(100% 0 0 0);
+            /* Piloté par JS */
+        }
+
+        #preloader-counter {
+            font-family: 'Bai Jamjuree', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .preloader-content {
+            animation: bounceLoop 2s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes bounceLoop {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans relative min-h-screen overflow-x-hidden">
+
+    <div id="preloader-overlay">
+        <div class="preloader-content">
+            <div class="icon-container">
+                <!-- Static Outline Calculator -->
+                <svg class="icon-svg icon-draw" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M19 2H5C3.89543 2 3 2.89543 3 4V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V4C21 2.89543 20.1046 2 19 2ZM17 19H7V17H17V19ZM17 15H15V13H17V15ZM13 15H11V13H13V15ZM9 15H7V13H9V15ZM17 11H15V9H17V11ZM13 11H11V9H13V11ZM9 11H7V9H9V11ZM17 7H7V4H17V7Z" />
+                </svg>
+                <!-- Filling Calculator (Vertical Animation) -->
+                <svg class="icon-svg icon-fill" viewBox="0 0 24 24" fill="white">
+                    <path
+                        d="M19 2H5C3.89543 2 3 2.89543 3 4V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V4C21 2.89543 20.1046 2 19 2ZM17 19H7V17H17V19ZM17 15H15V13H17V15ZM13 15H11V13H13V15ZM9 15H7V13H9V15ZM17 11H15V9H17V11ZM13 11H11V9H13V11ZM9 11H7V9H9V11ZM17 7H7V4H17V7Z" />
+                </svg>
+            </div>
+            <div id="preloader-counter">0%</div>
+        </div>
+    </div>
+
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-[#1A1A1A] z-50 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-all duration-500 ease-in-out">
+        <button id="close-btn"
+            class="absolute top-8 right-8 text-white hover:text-red-500 transition-colors focus:outline-none">
+            <i class="fa-solid fa-xmark text-4xl"></i>
+        </button>
+
+        <nav class="flex flex-col space-y-6 text-center w-full px-6">
+            <a href="#accueil"
+                class="mobile-link menu-link-anim delay-1 text-2xl font-medium text-white hover:text-red-500 transition-colors tracking-tight">Accueil</a>
+            <a href="#qui-sommes-nous"
+                class="mobile-link menu-link-anim delay-2 text-2xl font-medium text-gray-400 hover:text-white transition-colors tracking-tight">Qui
+                sommes-nous?</a>
+            <a href="#nos-services"
+                class="mobile-link menu-link-anim delay-3 text-2xl font-medium text-gray-400 hover:text-white transition-colors tracking-tight">Nos
+                services</a>
+            <a href="#nous-contacter"
+                class="mobile-link menu-link-anim delay-5 text-2xl font-medium text-gray-400 hover:text-white transition-colors tracking-tight">Nous
+                contacter</a>
+        </nav>
+
+        <div class="menu-link-anim delay-5 mt-16 text-center border-t border-gray-800 pt-8 w-3/4 max-w-sm">
+            <p class="text-red-500 font-bold uppercase tracking-widest text-xs mb-3">Assistance Directe</p>
+            <p class="text-white text-lg font-medium">+212 5XX XX XX XX</p>
+            <p class="text-white text-lg font-medium mb-8">+212 5XX XX XX XX</p>
+
+            <!-- Réseaux Sociaux pour la version mobile -->
+            <div class="flex items-center justify-center gap-5">
+                <a href="#"
+                    class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-white hover:bg-red-600 hover:border-red-600 transition-all duration-300">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#"
+                    class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-white hover:bg-red-600 hover:border-red-600 transition-all duration-300">
+                    <i class="fa-brands fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#"
+                    class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-white hover:bg-red-600 hover:border-red-600 transition-all duration-300">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <header class="w-full px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 relative z-40 sticky top-0 bg-transparent">
+        <div class="max-w-7xl mx-auto shadow-[0_15px_50px_-15px_rgba(0,0,0,0.1)] rounded-[2rem] overflow-hidden">
+            <!-- TOP BAR UNIFIÉE (Orange) -->
+            <div
+                class="w-full bg-gradient-to-r from-orange-500 to-red-600 py-2 hidden md:block border-b border-white/5">
+                <div class="px-6 flex justify-end items-center gap-4">
+                    <span class="text-white/90 text-[10px] font-bold uppercase tracking-[0.2em] mr-auto"></span>
+                    <div class="flex items-center gap-2.5">
+                        <a href="#"
+                            class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-white hover:bg-white transition-all duration-300 hover:text-orange-600 border border-white/10 group">
+                            <i class="fa-brands fa-linkedin-in text-[10px] transform group-hover:scale-110"></i>
+                        </a>
+                        <a href="#"
+                            class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-white hover:bg-white transition-all duration-300 hover:text-blue-600 border border-white/10 group">
+                            <i class="fa-brands fa-facebook-f text-[10px] transform group-hover:scale-110"></i>
+                        </a>
+                        <a href="#"
+                            class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-white hover:bg-white transition-all duration-300 hover:text-pink-600 border border-white/10 group">
+                            <i class="fa-brands fa-instagram text-[10px] transform group-hover:scale-110"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN NAV UNIFIÉ (Blanc) -->
+            <div class="bg-white flex items-stretch justify-between pl-4 sm:pl-6">
+                <a href="#accueil"
+                    class="flex items-center py-2 md:py-3 group transition-transform duration-300 hover:scale-[1.02]">
+                    <img src="assets/black-logo-diligor.png" alt="Diligor" class="h-14 md:h-16 w-auto object-contain">
+                </a>
+
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center desktop-nav">
+                    <a href="#accueil"
+                        class="text-base font-semibold text-gray-900 transition relative pb-1 group">Accueil
+                        <span
+                            class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-full h-[3px] bg-red-600 transition-all duration-300 rounded-full indicator"></span>
+                    </a>
+                    <a href="#qui-sommes-nous"
+                        class="text-base font-medium text-gray-600 hover:text-gray-900 transition relative pb-1 group">Qui
+                        sommes-nous?
+                        <span
+                            class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-0 h-[3px] bg-red-600 transition-all duration-300 group-hover:w-full rounded-full indicator"></span>
+                    </a>
+                    <a href="#nos-services"
+                        class="text-base font-medium text-gray-600 hover:text-gray-900 transition relative pb-1 group">Nos
+                        services
+                        <span
+                            class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-0 h-[3px] bg-red-600 transition-all duration-300 group-hover:w-full rounded-full indicator"></span>
+                    </a>
+                    <a href="#nous-contacter"
+                        class="text-base font-medium text-gray-600 hover:text-gray-900 transition relative pb-1 group">Nous
+                        contacter
+                        <span
+                            class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-0 h-[3px] bg-red-600 transition-all duration-300 group-hover:w-full rounded-full indicator"></span>
+                    </a>
+                </nav>
+
+                <div class="flex items-stretch">
+                    <div
+                        class="hidden md:flex text-gray-900 items-center justify-center gap-3 px-6 py-4 lg:gap-4 lg:px-8 transition-colors ">
+                        <i class="fa-solid fa-phone text-2xl text-red-600"></i>
+                        <div class="text-base font-medium leading-tight">
+                            <p class="hover:text-red-600 transition-colors cursor-pointer">+212 5XX XX XX XX</p>
+                            <p class="hover:text-red-600 transition-colors cursor-pointer">+212 5XX XX XX XX</p>
+                        </div>
+                    </div>
+
+                    <button id="menu-btn"
+                        class="md:hidden self-center flex flex-col justify-center items-center w-12 h-12 bg-gray-100 rounded-full focus:outline-none mr-3 my-2">
+                        <span class="block w-5 h-0.5 bg-gray-900 mb-1 rounded-full"></span>
+                        <span class="block w-5 h-0.5 bg-gray-900 mb-1 rounded-full"></span>
+                        <span class="block w-3 h-0.5 bg-gray-900 rounded-full self-start ml-3.5 transition-all"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="accueil" class="relative w-full mt-10 md:mt-5 pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto pl-0 pr-4 sm:pl-0 sm:pr-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="w-full pr-4 sm:pr-6 lg:pr-0 h-[400px] lg:h-[500px] relative lg:static">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Expert comptable"
+                        class="w-full h-full object-cover custom-rounded shadow-lg lg:absolute lg:left-0 lg:w-[calc(50%-2.5rem)] lg:h-[500px]">
+                </div>
+                <div class="flex flex-col items-start px-4 sm:px-6 lg:pl-0 lg:pr-8">
+                    <h2
+                        class="font-heading text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight uppercase">
+                        Des experts avec de <br> l'impact
+                    </h2>
+                    <div class="w-16 h-1 bg-gray-300 mt-6 mb-6"></div>
+                    <p class="text-xl text-gray-500 mb-10 leading-relaxed font-medium">
+                        Grâce à nos services vous aurez le temps et la sérénité pour réussir votre entreprise.
+                    </p>
+                    <a href="#nous-contacter"
+                        class="group relative inline-flex items-center justify-center bg-[#2A2A2A] text-white text-base font-bold py-4 px-8 rounded-full overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40">
+                        <span
+                            class="absolute inset-0 w-full h-full bg-gradient-to-r from-orange-400 to-orange-600 transform -translate-x-full transition-transform duration-500 ease-out group-hover:translate-x-0"></span>
+                        <span class="relative z-10">RÉSERVER UNE CONSULTATION</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="w-full py-16 border-t border-gray-100 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2
+                    class="font-heading text-3xl lg:text-4xl font-medium text-gray-900 tracking-tight uppercase inline-block relative">
+                    Nos Clients
+                    <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-12 h-1 bg-red-600"></span>
+                </h2>
+            </div>
+
+            <div class="relative overflow-hidden w-full cursor-grab active:cursor-grabbing touch-pan-y"
+                id="client-carousel">
+                <div class="flex transition-transform duration-500 ease-in-out" id="carousel-track">
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/1-Chariot-300x125.png" alt="Logo Client 1"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/2-e1727128089704-300x74.png" alt="Logo Client 2"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/3-Sound-Energy-e1727128314552-300x132.png" alt="Logo Client 3"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/6-e1727128141265-300x200.png" alt="Logo Client 4"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/9-1-e1727127941821-300x162.png" alt="Logo Client 5"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/9-ALF-Sebou-300x139.png" alt="Logo Client 6"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/dar-dawajine.jpg" alt="Logo Client 7"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/grb.jpg" alt="Logo Client 8"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/jayda-ref.jpg" alt="Logo Client 9"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/marita-ref.jpg" alt="Logo Client 10"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                    <div class="w-full md:w-1/3 flex-shrink-0 px-6 flex justify-center items-center h-28"><img
+                            src="assets/sotra.jpg" alt="Logo Client 11"
+                            class="max-h-full max-w-full transition-all duration-300 object-contain">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="qui-sommes-nous" class="relative w-full py-20 lg:py-32 bg-[#F8F9FA] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+
+                <div class="flex flex-col items-start z-10">
+                    <div class="flex items-center gap-3 mb-10">
+                        <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-md px-4 py-1.5 shadow-md">
+                            <span class="text-white font-bold tracking-wider text-base uppercase">Qui sommes</span>
+                        </div>
+                        <span class="text-gray-900 font-bold tracking-wider text-base uppercase">Nous</span>
+                    </div>
+
+                    <div class="space-y-6 text-gray-500 leading-relaxed">
+                        <p class="text-lg">
+                            DILIGOR est un cabinet d'expertise-comptable pluridisciplinaire, intervenant auprès d'un
+                            grand nombre de sociétés dans les domaines de la comptabilité, du conseil et de l'audit.
+                        </p>
+                        <p class="text-lg">
+                            Implanté à la fois à casablanca et à kenitra, le cabinet diligor s'est donné comme mission
+                            d'accompagner le plus grand nombre d'entreprises possible en couvrant un large territoire
+                            géographique et un large éventail de secteurs d'activité et en proposant une large gamme de
+                            services.
+                        </p>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="#nos-services"
+                            class="inline-flex items-center justify-center bg-gradient-to-r from-orange-500 to-red-600 text-white text-base font-bold py-4 px-10 rounded-full shadow-lg shadow-red-500/30 transition-transform hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/40">
+                            DÉCOUVRIR PLUS
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="relative h-[350px] sm:h-[500px] w-full flex justify-center items-center mt-12 lg:mt-0 mx-auto max-w-sm sm:max-w-none">
+
+                    <div class="absolute right-4 sm:right-10 top-0 parallax-element z-0" data-speed="0.15"
+                        data-mobile-speed="0.04">
+                        <div
+                            class="w-48 h-48 sm:w-72 sm:h-72 bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 rounded-[2rem] sm:rounded-[2.5rem] transform rotate-45 shadow-xl opacity-90">
+                        </div>
+                    </div>
+
+                    <div class="absolute left-4 sm:left-10 top-16 sm:top-24 parallax-element z-10" data-speed="-0.12"
+                        data-mobile-speed="-0.03">
+                        <div
+                            class="w-56 h-56 sm:w-80 sm:h-80 bg-white rounded-[2rem] sm:rounded-[3rem] transform rotate-45 overflow-hidden shadow-2xl relative">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Équipe collaborative"
+                                class="absolute top-1/2 left-1/2 w-[150%] h-[150%] max-w-none object-cover transform -translate-x-1/2 -translate-y-1/2 -rotate-45">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="nos-services" class="relative w-full py-20 lg:py-32 overflow-hidden z-20">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none opacity-30">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-50 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 -left-32 w-80 h-80 bg-red-50 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+
+            <div class="text-center mb-16 lg:mb-24 flex flex-col items-center">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-gray-900 font-bold tracking-wider text-base uppercase">Nos</span>
+                    <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-md px-4 py-1.5 shadow-md">
+                        <span class="text-white font-bold tracking-wider text-base uppercase">Services</span>
+                    </div>
+                </div>
+                <h2
+                    class="font-heading text-3xl lg:text-4xl xl:text-5xl font-medium text-gray-900 tracking-tight leading-tight max-w-3xl">
+                    Des solutions sur mesure pour <br class="hidden md:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">propulser
+                        votre entreprise</span>
+                </h2>
+
+                <div class="w-20 h-1 bg-gray-200 mt-8 rounded-full"></div>
+
+                <p class="mt-8 text-lg text-gray-600 max-w-3xl leading-relaxed">
+                    Chez <strong class="text-gray-900">Diligor</strong>, nous mettons à votre disposition une expertise
+                    complète et innovante pour répondre aux défis de gestion de votre entreprise. Grâce à notre approche
+                    personnalisée et notre utilisation des technologies avancées, nous vous accompagnons dans
+                    l'optimisation de vos processus financiers, juridiques et fiscaux.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+
+                <div
+                    class="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(239,68,68,0.1)] transition-all duration-300 transform hover:-translate-y-2 group relative overflow-hidden">
+                    <!-- Losange décoratif (Logo Symbol) -->
+                    <div
+                        class="absolute -top-20 -right-20 w-48 h-48 bg-gradient-to-br from-orange-500/10 to-red-600/10 rounded-3xl transform rotate-45 group-hover:from-orange-500 group-hover:to-red-600 group-hover:scale-105 transition-all duration-500 z-0">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-50 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-clipboard-check text-3xl text-gray-700 group-hover:text-red-600 transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-heading text-3xl font-bold text-gray-900 mb-4 tracking-tight">Audit et Contrôle</h3>
+                    <p class="text-base text-gray-500 mb-6 leading-relaxed font-medium">Garantir la conformité,
+                        l'efficacité et la transparence de vos opérations.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Légal & Certifications
+                                    :</strong> Renforcer la confiance avec une certification fiable.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Contractuel & Conformité
+                                    :</strong> Assurer la transparence et éviter les sanctions.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Contrôle interne
+                                    :</strong> Analyser et renforcer les processus.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Spécialisé :</strong>
+                                Audits sectoriels et utilisation de l'IA pour la détection.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(239,68,68,0.1)] transition-all duration-300 transform hover:-translate-y-2 group relative overflow-hidden">
+                    <!-- Losange décoratif (Logo Symbol) -->
+                    <div
+                        class="absolute -top-20 -right-20 w-48 h-48 bg-gradient-to-br from-orange-500/10 to-red-600/10 rounded-3xl transform rotate-45 group-hover:from-orange-500 group-hover:to-red-600 group-hover:scale-105 transition-all duration-500 z-0">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-50 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-lightbulb text-3xl text-gray-700 group-hover:text-orange-500 transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-heading text-3xl font-bold text-gray-900 mb-4 tracking-tight">Conseil</h3>
+                    <p class="text-base text-gray-500 mb-6 leading-relaxed font-medium">Un accompagnement sur mesure de
+                        l'idée à l'action pour votre croissance.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Création d'entreprise
+                                    :</strong> Choix de la structure et immatriculation.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Business plan :</strong>
+                                Élaboration de stratégies et projections financières.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Transformation numérique
+                                    :</strong> Transition vers des solutions digitales.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Stratégies durables
+                                    :</strong> Intégration de pratiques éco-responsables.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(239,68,68,0.1)] transition-all duration-300 transform hover:-translate-y-2 group relative overflow-hidden">
+                    <!-- Losange décoratif (Logo Symbol) -->
+                    <div
+                        class="absolute -top-20 -right-20 w-48 h-48 bg-gradient-to-br from-orange-500/10 to-red-600/10 rounded-3xl transform rotate-45 group-hover:from-orange-500 group-hover:to-red-600 group-hover:scale-105 transition-all duration-500 z-0">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-50 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-calculator text-3xl text-gray-700 group-hover:text-red-600 transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-heading text-3xl font-bold text-gray-900 mb-4 tracking-tight">Tenue de Comptabilité
+                    </h3>
+                    <p class="text-base text-gray-500 mb-6 leading-relaxed font-medium">Gestion rigoureuse, moderne et
+                        conforme pour une transparence totale.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Tenue et révision
+                                    :</strong> Précision via des outils innovants.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Comptes annuels
+                                    :</strong> Établissement transparent et conforme.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Déclarations :</strong>
+                                Gestion fiscale et sociale proactive.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Temps réel :</strong>
+                                Suivi continu grâce aux solutions cloud.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(239,68,68,0.1)] transition-all duration-300 transform hover:-translate-y-2 group lg:col-start-1 lg:col-end-2 md:col-span-1 lg:ml-auto relative overflow-hidden">
+                    <!-- Losange décoratif (Logo Symbol) -->
+                    <div
+                        class="absolute -top-20 -right-20 w-48 h-48 bg-gradient-to-br from-orange-500/10 to-red-600/10 rounded-3xl transform rotate-45 group-hover:from-orange-500 group-hover:to-red-600 group-hover:scale-105 transition-all duration-500 z-0">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-50 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-scale-balanced text-3xl text-gray-700 group-hover:text-orange-500 transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-heading text-3xl font-bold text-gray-900 mb-4 tracking-tight">Déclarations Fiscales
+                    </h3>
+                    <p class="text-base text-gray-500 mb-6 leading-relaxed font-medium">Simplification et optimisation
+                        tout en respectant les délais légaux.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Préparation et dépôt
+                                    :</strong> Prise en charge IS, TVA, IR, etc.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Optimisation fiscale
+                                    :</strong> Conseils pour tirer parti des avantages légaux.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Veille constante
+                                    :</strong> Anticipation des évolutions de la législation.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(239,68,68,0.1)] transition-all duration-300 transform hover:-translate-y-2 group lg:col-start-2 lg:col-end-3 md:col-span-1 relative overflow-hidden">
+                    <!-- Losange décoratif (Logo Symbol) -->
+                    <div
+                        class="absolute -top-20 -right-20 w-48 h-48 bg-gradient-to-br from-orange-500/10 to-red-600/10 rounded-3xl transform rotate-45 group-hover:from-orange-500 group-hover:to-red-600 group-hover:scale-105 transition-all duration-500 z-0">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-50 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-users-gear text-3xl text-gray-700 group-hover:text-red-600 transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="font-heading text-3xl font-bold text-gray-900 mb-4 tracking-tight">Gestion de la Paie
+                    </h3>
+                    <p class="text-base text-gray-500 mb-6 leading-relaxed font-medium">Prise en charge complète pour
+                        une précision absolue et sans stress.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Traitement des salaires
+                                    :</strong> Calcul exact et édition des fiches de paie.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Charges sociales
+                                    :</strong> Gestion des déductions et obligations légales.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-orange-500 mt-1.5 mr-3 text-base"></i>
+                            <span class="text-base text-gray-600"><strong class="text-gray-800">Automatisation
+                                    :</strong> Intégration de solutions pour une gestion rapide.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-orange-400 to-orange-600 rounded-[2rem] p-8 shadow-xl flex flex-col justify-center items-center text-center relative overflow-hidden group lg:col-start-3 md:col-span-2 lg:col-span-1 mt-8 md:mt-0">
+
+                    <div
+                        class="absolute inset-0 bg-white/10 transform scale-150 group-hover:scale-100 transition-transform duration-700 ease-out">
+                    </div>
+
+                    <i class="fa-solid fa-headset text-4xl text-white mb-6 relative z-10"></i>
+                    <h3 class="font-heading text-3xl font-bold text-white mb-4 relative z-10">Besoin d'un service
+                        spécifique ?</h3>
+                    <p class="text-white/90 text-base mb-8 relative z-10 font-medium leading-relaxed">Nos experts sont à
+                        votre disposition pour analyser vos besoins et vous proposer la meilleure approche.</p>
+
+                    <a href="#nous-contacter"
+                        class="relative z-10 inline-flex items-center justify-center bg-white text-orange-600 text-base font-bold py-3 px-8 rounded-full shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        NOUS CONTACTER
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="relative w-full py-16 lg:py-24 bg-gradient-to-r from-orange-400 to-orange-600 overflow-hidden z-20">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 -left-32 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
+            <h2 class="font-heading text-3xl lg:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
+                Prêt à optimiser la gestion de votre entreprise ?
+            </h2>
+
+            <p class="text-lg lg:text-xl text-white/90 mb-10 leading-relaxed max-w-2xl font-medium">
+                Libérez-vous des contraintes administratives et financières. Nos experts sont prêts à vous proposer un
+                accompagnement sur-mesure pour propulser votre croissance.
+            </p>
+
+            <a href="#nous-contacter"
+                class="group relative inline-flex items-center justify-center bg-white text-orange-600 text-base font-bold py-4 px-10 rounded-full overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-900/30">
+                <span
+                    class="absolute inset-0 w-full h-full bg-gray-50 transform scale-0 transition-transform duration-300 ease-out group-hover:scale-100 rounded-full"></span>
+                <span class="relative z-10 flex items-center gap-2 uppercase tracking-wide">
+                    Demandez un devis dès maintenant
+                    <i class="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <section id="nous-contacter" class="relative w-full py-20 lg:py-32 bg-white z-20 overflow-hidden">
+        <!-- Décoration de fond subtile -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gray-50/50 -skew-x-12 transform translate-x-20 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+                <!-- Colonne 1: Coordonnées & Pitch -->
+                <div class="flex flex-col space-y-10">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="text-gray-900 font-bold tracking-wider text-base uppercase">Nous</span>
+                            <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-md px-4 py-1.5 shadow-md">
+                                <span class="text-white font-bold tracking-wider text-base uppercase">Contacter</span>
+                            </div>
+                        </div>
+                        <h2
+                            class="font-heading text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight uppercase mb-6">
+                            Parlons de votre <br> <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">Prochain
+                                Succès</span>
+                        </h2>
+                        <div class="w-20 h-1.5 bg-gray-200 rounded-full mb-8"></div>
+                        <p class="text-lg text-gray-500 font-medium leading-relaxed max-w-md">
+                            Que vous soyez au stade de la création ou en pleine phase de développement, notre équipe
+                            d'experts est prête à vous accompagner pour optimiser votre gestion et sécuriser votre
+                            croissance.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-8">
+                        <!-- Téléphones -->
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500 transition-colors duration-300">
+                                <i
+                                    class="fa-solid fa-phone text-orange-600 group-hover:text-white transition-colors duration-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Téléphones</p>
+                                <p class="text-lg font-semibold text-gray-900">+212 (0) 5XX XX XX XX</p>
+                                <p class="text-lg font-semibold text-gray-900">+212 (0) 5XX XX XX XX</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 transition-colors duration-300">
+                                <i
+                                    class="fa-solid fa-envelope text-red-600 group-hover:text-white transition-colors duration-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Email</p>
+                                <a href="mailto:diligor@dii.ma"
+                                    class="text-lg font-semibold text-gray-900 hover:text-red-600 transition-colors">diligor@dii.ma</a>
+                            </div>
+                        </div>
+
+                        <!-- Addresses -->
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-800 transition-colors duration-300">
+                                <i
+                                    class="fa-solid fa-location-dot text-gray-700 group-hover:text-white transition-colors duration-300"></i>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Casablanca
+                                    </p>
+                                    <p class="text-sm font-medium text-gray-600 leading-relaxed">
+                                        Bureau 19, 6ème étage résidence Abdellatif, angle rue Champigny et rue
+                                        Abdelwahab Zekkak, 20250
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Kenitra
+                                    </p>
+                                    <p class="text-sm font-medium text-gray-600 leading-relaxed">
+                                        Bureau 5 Immeuble Al Ahram B, Angle Rues Ibn Ziad et Abi Zaraa
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne 2: Formulaire -->
+                <div class="relative">
+                    <!-- Décoration Losange derrière le formulaire -->
+                    <div
+                        class="absolute -top-10 -right-10 w-64 h-64 bg-orange-100/30 rounded-[3rem] transform rotate-12 z-0">
+                    </div>
+
+                    <div
+                        class="relative z-10 bg-white border border-gray-100 rounded-[2.5rem] p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)]">
+                        <form action="#" method="POST" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="fullName" class="block text-sm font-bold text-gray-700 mb-2">Nom complet
+                                        *</label>
+                                    <input type="text" id="fullName" name="fullName" required
+                                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 placeholder-gray-400"
+                                        placeholder="Votre nom complet">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-bold text-gray-700 mb-2">Numéro de
+                                        téléphone *</label>
+                                    <input type="tel" id="phone" name="phone" required
+                                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 placeholder-gray-400"
+                                        placeholder="+212 6XX XX XX XX">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="block text-sm font-bold text-gray-700 mb-2">Adresse Email
+                                        *</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 placeholder-gray-400"
+                                        placeholder="votre@email.com">
+                                </div>
+                                <div>
+                                    <label for="company" class="block text-sm font-bold text-gray-700 mb-2">Nom de
+                                        l'entreprise <span class="text-gray-400 font-normal">(Optionnel)</span></label>
+                                    <input type="text" id="company" name="company"
+                                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 placeholder-gray-400"
+                                        placeholder="Votre entreprise">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-bold text-gray-700 mb-2">Sujet *</label>
+                                <div class="relative">
+                                    <select id="subject" name="subject" required
+                                        class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Sélectionnez le motif</option>
+                                        <option value="consultation">Réservation de consultation</option>
+                                        <option value="devis">Demande de devis</option>
+                                        <option value="autre">Autres</option>
+                                    </select>
+                                    <div
+                                        class="absolute inset-y-0 right-0 flex items-center px-5 pointer-events-none text-gray-400">
+                                        <i class="fa-solid fa-chevron-down text-sm"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-bold text-gray-700 mb-2">Message
+                                    *</label>
+                                <textarea id="message" name="message" rows="4" required
+                                    class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all text-gray-700 placeholder-gray-400 resize-none"
+                                    placeholder="Détaillez votre demande..."></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="group relative inline-flex items-center justify-center bg-gradient-to-r from-orange-500 to-red-600 text-white text-base font-bold py-4 px-12 rounded-full overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/40 w-full">
+                                <span class="relative z-10 flex items-center gap-2 uppercase tracking-wide">
+                                    Envoyer le message
+                                    <i
+                                        class="fa-solid fa-paper-plane transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full relative z-10 overflow-hidden bg-white">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3297.6736690973567!2d-6.587332900000001!3d34.256869699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda759a2eb0066f9%3A0x8fe31bb56c93aff6!2sDiligor%20-%20%7C%20Audit%20%7C%20Comptabilit%C3%A9%20%7C%20Conseil!5e0!3m2!1sen!2sma!4v1776956399073!5m2!1sen!2sma"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <footer class="bg-[#1A1A1A] text-white pt-16 pb-6 relative w-full z-20 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16 text-gray-300 text-sm lg:text-base leading-relaxed">
+
+                <div class="flex flex-col items-start">
+                    <a href="#accueil"
+                        class="flex items-center mb-6 group transition-opacity duration-300 hover:opacity-80">
+                        <img src="assets/white-logo-diligor.png" alt="Diligor" class="h-20 w-auto object-contain">
+                    </a>
+
+                    <p class="text-gray-400 mb-8 text-sm">
+                        Cabinet d'expertise-comptable pluridisciplinaire, nous vous accompagnons au quotidien dans la
+                        gestion financière, fiscale et juridique de votre entreprise.
+                    </p>
+
+                    <div class="flex items-center justify-start gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:border-white hover:text-white hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:border-white hover:text-white hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:border-white hover:text-white hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-gray-500 mb-4 uppercase tracking-wider text-xs font-bold">Horaires d'ouverture
+                        </h3>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-regular fa-clock mt-1 text-orange-500"></i>
+                            <div>
+                                <p class="font-semibold text-white">Lundi - Vendredi</p>
+                                <p class="text-gray-400 mt-1">9:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-gray-500 mb-4 uppercase tracking-wider text-xs font-bold">Contact</h3>
+                        <div class="space-y-2 text-gray-400">
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-gray-500 text-sm"></i>
+                                +212 (0) 5xxxxxx</p>
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-gray-500 text-sm"></i>
+                                +212 (0) 5xxxxxx</p>
+                            <a href="mailto:diligor@dii.ma"
+                                class="flex items-center gap-3 hover:text-white transition-colors mt-2">
+                                <i class="fa-solid fa-envelope text-gray-500 text-sm"></i> diligor@dii.ma
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-gray-500 mb-4 uppercase tracking-wider text-xs font-bold">Casablanca :</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Bureau 19, 6ème étage résidence Abdellatif
+                            angle rue Champigny et rue Abdelwahab Zekkak, 20250</p>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-gray-500 mb-4 uppercase tracking-wider text-xs font-bold">Kenitra :</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Bureau 5 Immeuble Al Ahram B Angle Rues Ibn
+                            Ziad et Abi Zaraa</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex justify-center items-center text-center pb-2">
+                <p class="text-xs text-gray-600 font-medium">
+                    © 2022 DILIGOR. Tous droits réservés | Créé par Sami Benchehida Aka Sampix
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- LOGIQUE MENU MOBILE ---
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function openMenu() {
+            mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+            mobileMenu.classList.add('opacity-100', 'pointer-events-auto', 'menu-open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('floating-call-btn').style.display = 'none';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('opacity-100', 'pointer-events-auto', 'menu-open');
+            mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+            document.getElementById('floating-call-btn').style.display = 'flex';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+
+        // --- LOGIQUE CARROUSEL NOS CLIENTS ---
+        const track = document.getElementById('carousel-track');
+        const carousel = document.getElementById('client-carousel');
+        const totalItems = 11;
+        let currentIndex = 0;
+        let itemsPerView = 1;
+        let maxIndex = 0;
+        let autoPlayInterval;
+        let startX = 0;
+        let isDragging = false;
+
+        function updateCarouselLayout() {
+            itemsPerView = window.innerWidth >= 768 ? 3 : 1;
+            maxIndex = totalItems - itemsPerView;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            updateTransform();
+        }
+
+        function updateTransform() {
+            const percentage = (currentIndex * 100) / itemsPerView;
+            track.style.transform = `translateX(-${percentage}%)`;
+        }
+
+        function nextSlide() {
+            if (currentIndex < maxIndex) { currentIndex++; }
+            else { currentIndex = 0; }
+            updateTransform();
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) { currentIndex--; }
+            else { currentIndex = maxIndex; }
+            updateTransform();
+        }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            autoPlayInterval = setInterval(nextSlide, 2000);
+        }
+
+        function stopAutoPlay() { clearInterval(autoPlayInterval); }
+
+        function handleDragStart(e) {
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            stopAutoPlay();
+        }
+
+        function handleDragEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            const endX = e.type.includes('mouse') ? e.pageX : e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (diff > 50) { nextSlide(); }
+            else if (diff < -50) { prevSlide(); }
+            startAutoPlay();
+        }
+
+        carousel.addEventListener('touchstart', handleDragStart, { passive: true });
+        carousel.addEventListener('touchend', handleDragEnd);
+        carousel.addEventListener('mousedown', handleDragStart);
+        carousel.addEventListener('mouseup', handleDragEnd);
+        carousel.addEventListener('mouseleave', () => { if (isDragging) handleDragEnd({ pageX: startX }); });
+
+        window.addEventListener('resize', updateCarouselLayout);
+        updateCarouselLayout();
+        startAutoPlay();
+
+        // --- LOGIQUE PARALLAXE (Section Qui Sommes Nous) ---
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+
+            const isMobile = window.innerWidth < 768;
+
+            window.requestAnimationFrame(() => {
+                parallaxElements.forEach(el => {
+                    let speed = parseFloat(el.getAttribute('data-speed'));
+
+                    if (isMobile && el.hasAttribute('data-mobile-speed')) {
+                        speed = parseFloat(el.getAttribute('data-mobile-speed'));
+                    }
+
+                    const yPos = scrolled * speed;
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+        });
+
+        // --- LOGIQUE SCROLLSPY (Menu Actif) & FERMETURE MOBILE ---
+        const sections = document.querySelectorAll('main[id], section[id]');
+        const desktopLinks = document.querySelectorAll('.desktop-nav a');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function updateActiveMenu() {
+            let currentId = '';
+            const scrollY = window.scrollY;
+
+            // Déterminer quelle section est actuellement visible à l'écran
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                // Décalage pour activer le menu un peu avant que la section n'atteigne le haut
+                if (scrollY >= (sectionTop - 150)) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+
+            // Mettre à jour les styles du menu Desktop
+            desktopLinks.forEach(link => {
+                const indicator = link.querySelector('.indicator');
+                const href = link.getAttribute('href').substring(1);
+
+                if (href === currentId) {
+                    // Lien Actif
+                    link.classList.remove('text-gray-600', 'font-medium');
+                    link.classList.add('text-gray-900', 'font-semibold');
+                    indicator.classList.remove('w-0');
+                    indicator.classList.add('w-full');
+                } else {
+                    // Lien Inactif
+                    link.classList.remove('text-gray-900', 'font-semibold');
+                    link.classList.add('text-gray-600', 'font-medium');
+                    indicator.classList.remove('w-full');
+                    indicator.classList.add('w-0');
+                }
+            });
+
+            // Mettre à jour les styles du menu Mobile
+            mobileLinks.forEach(link => {
+                const href = link.getAttribute('href').substring(1);
+                if (href === currentId) {
+                    link.classList.remove('text-gray-500');
+                    link.classList.add('text-white');
+                } else {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-500');
+                }
+            });
+        }
+
+        // Écouter l'événement de défilement
+        window.addEventListener('scroll', updateActiveMenu);
+        // Initialiser l'état au chargement de la page
+        updateActiveMenu();
+
+        // Fermer automatiquement le menu mobile lors d'un clic sur un lien
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMenu();
+            });
+        });
+
+        // --- LOGIQUE HIDE/SHOW HEADER AU SCROLL ---
+        let lastScrollY = window.scrollY;
+        const mainHeader = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            // On cache si on scrolle vers le bas et qu'on a dépassé 150px
+            if (currentScrollY > lastScrollY && currentScrollY > 150) {
+                mainHeader.classList.add('header-hidden');
+            }
+            // On affiche dès qu'on scrolle vers le haut
+            else if (currentScrollY < lastScrollY) {
+                mainHeader.classList.remove('header-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+
+    </script>
+
+    <!-- Bouton flottant de contact fixe -->
+    <a id="floating-call-btn" href="tel:+2125XX XX XX XX"
+        class="fixed bottom-8 right-8 z-50 group flex items-center justify-center">
+        <!-- Info-bulle (Tooltip) -->
+        <span
+            class="absolute right-20 bg-gray-900 text-white text-xs font-bold px-4 py-2 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap translate-x-4 group-hover:translate-x-0 pointer-events-none shadow-xl">
+            Besoin d'aide ? Appelez-nous
+            <span class="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></span>
+        </span>
+
+        <!-- Cercle principal -->
+        <div
+            class="relative flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-full shadow-[0_10px_30px_rgb(239,68,68,0.4)] transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-[360deg]">
+            <!-- Effet d'onde -->
+            <div class="absolute inset-0 bg-red-500 rounded-full animate-ping opacity-20"></div>
+            <!-- Icône de téléphone -->
+            <i
+                class="fa-solid fa-phone-volume text-white text-2xl relative z-10 transition-transform group-hover:animate-shake"></i>
+        </div>
+    </a>
+
+    <style>
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            20% {
+                transform: rotate(-15deg);
+            }
+
+            40% {
+                transform: rotate(15deg);
+            }
+
+            60% {
+                transform: rotate(-15deg);
+            }
+
+            80% {
+                transform: rotate(15deg);
+            }
+        }
+
+        .group:hover .fa-phone-volume {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+    </style>
+
+    <script>
+        (function () {
+            const storageKey = 'diligor_preloader_seen';
+            const preloader = document.getElementById('preloader-overlay');
+            const counter = document.getElementById('preloader-counter');
+            const iconFill = document.querySelector('.icon-fill');
+
+            // Vérifie si l'utilisateur a déjà vu le preloader
+            if (localStorage.getItem(storageKey)) {
+                preloader.style.display = 'none';
+                return;
+            }
+
+            // Bloque le défilement pendant le preload
+            document.body.style.overflow = 'hidden';
+
+            const duration = 5000; // 5 secondes exactes
+            let startTime = null;
+
+            function animatePreloader(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1); // Clamp entre 0 et 1
+
+                // Mise à jour du texte du compteur
+                counter.textContent = Math.floor(progress * 100) + '%';
+
+                // Synchronisation du remplissage vertical (clip-path)
+                // On passe de inset(100% 0 0 0) à inset(0% 0 0 0)
+                const fillPercent = 100 - (progress * 100);
+                iconFill.style.clipPath = `inset(${fillPercent}% 0 0 0)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animatePreloader);
+                } else {
+                    // Fin de l'animation après exactement 6s
+                    setTimeout(() => {
+                        preloader.classList.add('preloader-hidden');
+                        document.body.style.overflow = '';
+                        localStorage.setItem(storageKey, 'true');
+
+                        // Supprime l'élément après la transition de fondu (0.8s dans le CSS)
+                        setTimeout(() => {
+                            preloader.remove();
+                        }, 800);
+                    }, 500); // Petite pause à 100% pour la lisibilité
+                }
+            }
+
+            requestAnimationFrame(animatePreloader);
+        })();
+    </script>
+</body>
+
+</html>
